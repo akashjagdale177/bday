@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For You 💖</title>
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    background: black;
+    overflow: hidden;
+    font-family: Arial;
+    color: white;
+    text-align: center;
+}
+
+/* START SCREEN */
+#start {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, #ff4b7d, #000);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    cursor: pointer;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {transform: scale(1);}
+    50% {transform: scale(1.1);}
+    100% {transform: scale(1);}
+}
+
+/* MAIN CONTENT */
+#content {
+    display: none;
+    padding-top: 60px;
+}
+
+h1 {
+    font-size: 42px;
+    color: hotpink;
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px pink; }
+    to { text-shadow: 0 0 30px deeppink; }
+}
+
+img {
+    width: 240px;
+    border-radius: 20px;
+    margin-top: 20px;
+}
+
+button {
+    margin-top: 25px;
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    background: hotpink;
+    color: white;
+    cursor: pointer;
+}
+
+/* HEARTS */
+.heart {
+    position: absolute;
+    bottom: 0;
+    font-size: 22px;
+    animation: rise 4s linear infinite;
+}
+
+@keyframes rise {
+    from {transform: translateY(0); opacity:1;}
+    to {transform: translateY(-800px); opacity:0;}
+}
+
+/* FINAL MESSAGE PAGE */
+#final {
+    display: none;
+    padding: 60px 20px;
+}
+
+#final h2 {
+    font-size: 36px;
+    color: #ff9ad5;
+    animation: glow 2s infinite alternate;
+}
+
+#final p {
+    font-size: 20px;
+    line-height: 1.6;
+}
+</style>
+</head>
+
+<body>
+
+<!-- START -->
+<div id="start" onclick="begin()">
+💖 Tap Anywhere 💖
+</div>
+
+<!-- MAIN -->
+<div id="content">
+<h1>Happy Birthday 💕</h1>
+
+<p style="font-size:18px;">
+Today is your special day ✨
+</p>
+
+<img src="photo1.jpg" alt="Birthday Photo">
+
+<br>
+<button onclick="showFinal()">One Last Thing 💌</button>
+</div>
+
+<!-- FINAL PAGE -->
+<div id="final">
+<h2>💖 Special Message 💖</h2>
+<p>
+From the moment you came into my life, [HerName],<br>
+everything started feeling a little brighter ✨<br><br>
+
+Your smile, your kindness, and the way you are —<br>
+they make every moment special 💫<br><br>
+
+I’m really grateful to have someone like you,<br>
+and I hope this year brings you<br>
+endless smiles, happiness, and success 🌸<br><br>
+
+Never forget how amazing you are.<br>
+Keep shining, always 💖<br><br>
+
+Happy Birthday once again 🎂✨
+</p>
+</div>
+
+<!-- MUSIC -->
+<audio id="music">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function begin() {
+    document.getElementById("start").style.display = "none";
+    document.getElementById("content").style.display = "block";
+    document.getElementById("music").play();
+}
+
+/* hearts animation */
+setInterval(() => {
+    let h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "💖";
+    h.style.left = Math.random()*100 + "vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),4000);
+},300);
+
+function showFinal() {
+    document.getElementById("content").style.display = "none";
+    document.getElementById("final").style.display = "block";
+}
+</script>
+
+</body>
+</html>
